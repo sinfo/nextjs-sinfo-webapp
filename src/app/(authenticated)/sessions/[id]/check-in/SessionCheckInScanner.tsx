@@ -147,7 +147,7 @@ export default function SessionCheckInScanner({
           >
             <UserMinus size={32} strokeWidth={1} />
           </button>
-          <div className="flex justify-center items-center bg-white rounded-md text-sm flex-1 p-4 gap-x-2">
+          <div className="flex justify-center items-center bg-white dark:bg-gray-800 rounded-md text-sm flex-1 p-4 gap-x-2">
             <Users size={16} />
             <span>{status.participants?.length ?? 0}</span>
             /

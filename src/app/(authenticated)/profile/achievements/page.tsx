@@ -35,7 +35,7 @@ export default async function Achievements() {
     <div className="container mx-auto">
       <div className="flex flex-col items-start gap-y-2 p-4 text-start text-sm">
         <h1 className="text-2xl font-bold">Achievements</h1>
-        <span className="text-gray-600">
+        <span className="text-gray-600 dark:text-gray-400">
           Total points:&nbsp;
           {userAchievements?.reduce((acc, a) => acc + a.value, 0) || 0}
         </span>

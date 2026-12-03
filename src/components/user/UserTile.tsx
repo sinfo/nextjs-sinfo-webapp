@@ -8,7 +8,7 @@ interface UserTileProps {
 export function UserTile({ user }: UserTileProps) {
   return (
     <Link href={`/users/${user.id}`} className="grow">
-      <div className="min-w-[300px] min-h-[74px] px-4 py-2 flex items-center justify-start gap-x-4 bg-white rounded-md shadow-md text-sm overflow-hidden hover:bg-slate-50 hover:shadow-sm active:bg-gray-200 active:shadow-none">
+      <div className="min-w-[300px] min-h-[74px] px-4 py-2 flex items-center justify-start gap-x-4 bg-white rounded-md shadow-md text-sm overflow-hidden hover:bg-slate-50 hover:shadow-sm active:bg-gray-200 active:shadow-none dark:bg-gray-800 dark:hover:bg-gray-700 dark:active:bg-gray-600">
         <Avatar
           name={user.name}
           src={user.img}

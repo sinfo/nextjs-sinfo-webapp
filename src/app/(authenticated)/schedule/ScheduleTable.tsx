@@ -92,7 +92,7 @@ export default function ScheduleTable({ sessions }: ScheduleTableProps) {
     <>
       <div className="flex flex-col items-start gap-y-2 p-4 text-start text-sm">
         <h1 className="text-2xl font-bold">{getPageHeading(kindParam)}</h1>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           Checkout all the available sessions.
         </p>
       </div>

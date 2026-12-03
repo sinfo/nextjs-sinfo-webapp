@@ -17,7 +17,7 @@ export default function PrizeSessions({
 
   return (
     <div className="flex flex-col gap-y-2 py-2">
-      <span className="text-sm text-gray-600">
+      <span className="text-sm text-gray-600 dark:text-gray-400">
         To win the prize above, go to a session below:
       </span>
       {sessions.slice(0, expandList ? undefined : compressedSize).map((s) => (

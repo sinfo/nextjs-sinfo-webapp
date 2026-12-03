@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light dark;
+}
+
 .button {
   @apply flex justify-center items-center gap-x-2;
 }
@@ -19,7 +23,7 @@
 }
 
 .text-link {
-  @apply text-blue-600 hover:underline active:text-blue-900;
+  @apply text-blue-600 hover:underline active:text-blue-900 dark:text-blue-400 dark:active:text-blue-200;
 }
 
 #scan-container .scan-region-highlight-svg {
@@ -37,7 +41,7 @@
 /* Form components */
 
 .input {
-  @apply h-10 block bg-white text-inherit rounded-md w-full p-2.5;
+  @apply h-10 block bg-white text-inherit rounded-md w-full p-2.5 dark:bg-gray-800;
 }
 
 @keyframes shine {

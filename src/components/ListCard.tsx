@@ -52,11 +52,11 @@ export default function ListCard({
   return (
     <ConditionalLink href={link} {...linkProps}>
       <div
-        className={`min-w-[300px] min-h-[74px] px-4 py-2 flex items-center justify-start gap-x-4 bg-white rounded-md shadow-md text-sm overflow-hidden hover:bg-slate-50 hover:shadow-sm active:bg-gray-200 active:shadow-none ${extraClassName || ""}`}
+        className={`min-w-[300px] min-h-[74px] px-4 py-2 flex items-center justify-start gap-x-4 bg-white rounded-md shadow-md text-sm overflow-hidden hover:bg-slate-50 hover:shadow-sm active:bg-gray-200 active:shadow-none dark:bg-gray-800 dark:hover:bg-gray-700 dark:active:bg-gray-600 ${extraClassName || ""}`}
       >
         {img && (
           <Image
-            className="w-[40px] h-[40px] object-contain rounded-full"
+            className="w-[40px] h-[40px] object-contain rounded-full dark:bg-white"
             width={40}
             height={40}
             src={img}
@@ -68,7 +68,10 @@ export default function ListCard({
         <div className="flex flex-col justify-start min-w-0">
           <div className="flex flex-row items-center justify-start gap-x-2 text-xs">
             {headtext && (
-              <span className="text-gray-500 truncate" title={headtext}>
+              <span
+                className="text-gray-500 dark:text-gray-400 truncate"
+                title={headtext}
+              >
                 {headtext}
               </span>
             )}

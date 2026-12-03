@@ -63,7 +63,7 @@ export function CalendarButton({
   return (
     <Link
       href={URL}
-      className="button button-primary !bg-white !text-sinfo-primary text-sm flex-1"
+      className="button button-primary !bg-white !text-sinfo-primary text-sm flex-1 dark:!bg-gray-800 dark:!text-indigo-300"
       target="_blank"
       download={type === "apple" ? "event.ics" : undefined}
     >

@@ -545,7 +545,7 @@ export default function VenueViewer({
   return (
     <div className="flex flex-col">
       {/* ═══ Day Selector Pills ═══ */}
-      <div className="bg-gray-50 border-b border-gray-200 pb-2 pt-4 px-4">
+      <div className="bg-gray-50 border-b border-gray-200 pb-2 pt-4 px-4 dark:bg-gray-800 dark:border-gray-700">
         <GridList>
           {venueConfig.days.map((day, idx) => (
             <EventDayButton
@@ -561,10 +561,12 @@ export default function VenueViewer({
       {/* ═══ 3D Viewer ═══ */}
       <div className="relative w-full" style={{ height: "min(65vh, 600px)" }}>
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-10">
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-900 z-10">
             <div className="flex flex-col items-center gap-3">
               <div className="w-10 h-10 border-4 border-sinfo-primary border-t-transparent rounded-full animate-spin" />
-              <p className="text-gray-600 font-medium">Loading venue...</p>
+              <p className="text-gray-600 dark:text-gray-400 font-medium">
+                Loading venue...
+              </p>
             </div>
           </div>
         )}
@@ -593,7 +595,7 @@ export default function VenueViewer({
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-md ${
                 !is3D
                   ? "bg-sinfo-primary text-white"
-                  : "bg-white/90 text-gray-700 hover:bg-white"
+                  : "bg-white/90 text-gray-700 hover:bg-white dark:bg-gray-800/90 dark:text-gray-200 dark:hover:bg-gray-800"
               }`}
             >
               2D
@@ -606,7 +608,7 @@ export default function VenueViewer({
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-md ${
                 is3D
                   ? "bg-sinfo-primary text-white"
-                  : "bg-white/90 text-gray-700 hover:bg-white"
+                  : "bg-white/90 text-gray-700 hover:bg-white dark:bg-gray-800/90 dark:text-gray-200 dark:hover:bg-gray-800"
               }`}
             >
               3D
@@ -619,7 +621,7 @@ export default function VenueViewer({
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-md ${
                 isLogisticsMode
                   ? "bg-amber-500 text-white shadow-amber-500/30"
-                  : "bg-white/90 text-gray-700 hover:bg-white"
+                  : "bg-white/90 text-gray-700 hover:bg-white dark:bg-gray-800/90 dark:text-gray-200 dark:hover:bg-gray-800"
               }`}
             >
               <Package size={18} />
