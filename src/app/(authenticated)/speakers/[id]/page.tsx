@@ -27,7 +27,7 @@ export default async function Speaker({ params }: { params: SpeakerParams }) {
       <div className="flex flex-col items-center gap-y-2 p-4 text-center">
         <h2 className="text-2xl font-bold">{speaker.name}</h2>
         <Image
-          className="w-40 h-40 object-contain"
+          className="w-40 h-40 object-contain dark:bg-white dark:rounded-md"
           width={150}
           height={150}
           src={speaker.img}
@@ -36,7 +36,7 @@ export default async function Speaker({ params }: { params: SpeakerParams }) {
         <h4>{speaker.title}</h4>
         {speaker.company?.img && (
           <Image
-            className="h-16 w-16 object-contain"
+            className="h-16 w-16 object-contain dark:bg-white dark:rounded-md"
             width={64}
             height={64}
             src={speaker.company.img}

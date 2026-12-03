@@ -34,7 +34,7 @@ export default function CompaniesList({ companies }: CompaniesListProps) {
         <input
           type="text"
           placeholder="Search companies"
-          className="w-full p-2 border rounded-md shadow-md"
+          className="w-full p-2 border rounded-md shadow-md dark:bg-gray-800 dark:border-gray-700"
           onChange={(e) => {
             handleSearch(e.target.value);
           }}

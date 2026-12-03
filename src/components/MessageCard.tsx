@@ -49,13 +49,19 @@ export default function MessageCard({
 
   return (
     <div
-      className={`flex w-full justify-start items-center gap-x-4 px-4 py-2 bg-white border-l-4 rounded-md shadow-md text-sm ${customizationByType[type].class} ${onClick ? "cursor-pointer" : ""}`}
+      className={`flex w-full justify-start items-center gap-x-4 px-4 py-2 bg-white dark:bg-gray-800 border-l-4 rounded-md shadow-md text-sm ${customizationByType[type].class} ${onClick ? "cursor-pointer" : ""}`}
       onClick={onClick}
     >
       <Icon size={32} />
       <div>
-        {title && <span className="text-base text-black">{title}</span>}
-        {content && <p className="text-gray-500 ">{content}</p>}
+        {title && (
+          <span className="text-base text-black dark:text-gray-100">
+            {title}
+          </span>
+        )}
+        {content && (
+          <p className="text-gray-500 dark:text-gray-400">{content}</p>
+        )}
       </div>
     </div>
   );

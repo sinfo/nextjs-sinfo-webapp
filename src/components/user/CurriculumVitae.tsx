@@ -79,9 +79,9 @@ export default function CurriculumVitae({
 
   if (loading) {
     return (
-      <div className="flex flex-col justify-center items-center bg-white shadow-md rounded-md animate-pulse p-4 gap-1">
-        <div className="h-10 w-full bg-slate-200 rounded-md"></div>
-        <div className="h-10 w-full bg-slate-200 rounded-md"></div>
+      <div className="flex flex-col justify-center items-center bg-white shadow-md rounded-md animate-pulse p-4 gap-1 dark:bg-gray-800">
+        <div className="h-10 w-full bg-slate-200 rounded-md dark:bg-gray-700"></div>
+        <div className="h-10 w-full bg-slate-200 rounded-md dark:bg-gray-700"></div>
       </div>
     );
   }
@@ -89,7 +89,7 @@ export default function CurriculumVitae({
   // If there is no file and is not supo
   if (!file && !currentUser) {
     return (
-      <div className="flex flex-col justify-center items-center text-center text-gray-600">
+      <div className="flex flex-col justify-center items-center text-center text-gray-600 dark:text-gray-400">
         <FileUser size={100} strokeWidth={1} />
         <span>No CV has been uploaded by this user</span>
       </div>
@@ -98,7 +98,7 @@ export default function CurriculumVitae({
 
   if (file) {
     return (
-      <div className="flex flex-col justify-center items-center gap-y-1 rounded-md text-sm text-sinfo-primary">
+      <div className="flex flex-col justify-center items-center gap-y-1 rounded-md text-sm text-sinfo-primary dark:text-indigo-300">
         {downloadURL && (
           <Link className="button button-primary w-full" href={downloadURL}>
             <Download size={16} />
@@ -114,7 +114,7 @@ export default function CurriculumVitae({
             Delete
           </button>
         )}
-        <span className="text-gray-600 text-xs">
+        <span className="text-gray-600 dark:text-gray-400 text-xs">
           Updated at: {new Date(file.updated).toLocaleString()}
         </span>
       </div>
@@ -128,7 +128,7 @@ export default function CurriculumVitae({
         content="By submitting your CV you are accepting the Terms and Conditions. Click to know more."
         onClick={() => router.push("/terms-and-conditions/cv")}
       />
-      <div className="relative flex flex-col justify-center items-center text-center p-4 gap-y-2 rounded-md outline-dashed outline-sinfo-primary text-sinfo-primary mt-2">
+      <div className="relative flex flex-col justify-center items-center text-center p-4 gap-y-2 rounded-md outline-dashed outline-sinfo-primary text-sinfo-primary mt-2 dark:outline-indigo-300 dark:text-indigo-300">
         <input
           type="file"
           id="cv"

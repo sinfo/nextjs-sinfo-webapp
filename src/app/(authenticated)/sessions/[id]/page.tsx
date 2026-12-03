@@ -35,19 +35,19 @@ export default async function Session({ params }: { params: SessionParams }) {
     <div className="container mx-auto">
       <div className="flex flex-col items-center gap-y-2 p-4 text-center text-sm">
         {sinfoSession.company && (
-          <span className="text-2xl text-gray-600">
+          <span className="text-2xl text-gray-600 dark:text-gray-400">
             {sinfoSession.company.name}
           </span>
         )}
         <Image
-          className="w-40 h-40 object-contain"
+          className="w-40 h-40 object-contain dark:bg-white dark:rounded-md"
           width={150}
           height={150}
           src={sinfoSession.img || sinfoSession.company?.img || hackyPeeking}
           alt="Session image."
         />
         <h3 className="text-xl font-bold">{sinfoSession.name}</h3>
-        <div className="flex items-center justify-center gap-x-2 text-sm text-gray-600">
+        <div className="flex items-center justify-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
           <span className="flex items-center justify-center gap-x-1">
             <CalendarClock size={16} strokeWidth={1} />
             {generateTimeInterval(sinfoSession.date, sinfoSession.duration)}

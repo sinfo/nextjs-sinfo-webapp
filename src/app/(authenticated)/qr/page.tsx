@@ -54,6 +54,7 @@ export default async function QR() {
     <div className="container mx-auto flex flex-col">
       <div className="flex flex-col h-full justify-center items-center text-center p-4 py-8 gap-y-4">
         <div className="flex flex-col justify-center items-center">
+          {/* Always black on white, regardless of the theme, so scanners can read it */}
           <QRCode
             className="w-72 h-72 p-4 border-[14px] bg-white rounded-lg"
             style={{ borderColor }}
@@ -62,7 +63,7 @@ export default async function QR() {
         </div>
         <div>
           <p className="text-2xl text-center">{user.name}</p>
-          <p className="text-gray-600 uppercase">
+          <p className="text-gray-600 dark:text-gray-400 uppercase">
             {convertToAppRole(user.role)}
           </p>
         </div>
@@ -77,7 +78,7 @@ export default async function QR() {
         {company && (
           <Link href={`/companies/${company.id}`}>
             <Image
-              className="size-[50px] object-contain"
+              className="size-[50px] object-contain dark:bg-white dark:rounded-md"
               width={50}
               height={50}
               src={company.img}

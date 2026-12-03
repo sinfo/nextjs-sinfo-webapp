@@ -163,7 +163,7 @@ export default function EditProfileForm({
           src={profilePicturePreview}
           alt={`${user.name} profile picture`}
           size={150}
-          className="mx-auto border-4 border-white"
+          className="mx-auto border-4 border-white dark:border-gray-900"
         />
         <label
           htmlFor="img"
@@ -178,14 +178,16 @@ export default function EditProfileForm({
           className="absolute z-10 size-[150px] inset-0 mx-auto rounded-full opacity-0"
           {...register("imgFile")}
         />
-        <span className="text-sm text-red-700">{errors.imgFile?.message}</span>
+        <span className="text-sm text-red-700 dark:text-red-400">
+          {errors.imgFile?.message}
+        </span>
       </div>
 
       <h3 className="text-lg font-semibold">Profile information</h3>
 
       {/* Name */}
       <div>
-        <label htmlFor="name" className="text-gray-600">
+        <label htmlFor="name" className="text-gray-600 dark:text-gray-400">
           Name
         </label>
         <input
@@ -205,12 +207,14 @@ export default function EditProfileForm({
             },
           })}
         />
-        <span className="text-sm text-red-700">{errors.name?.message}</span>
+        <span className="text-sm text-red-700 dark:text-red-400">
+          {errors.name?.message}
+        </span>
       </div>
 
       {/* Title */}
       <div>
-        <label htmlFor="title" className="text-gray-600">
+        <label htmlFor="title" className="text-gray-600 dark:text-gray-400">
           Title
         </label>
         <input
@@ -229,12 +233,17 @@ export default function EditProfileForm({
             },
           })}
         />
-        <span className="text-sm text-red-700">{errors.title?.message}</span>
+        <span className="text-sm text-red-700 dark:text-red-400">
+          {errors.title?.message}
+        </span>
       </div>
 
       {/* Nationality */}
       <div>
-        <label htmlFor="nationality" className="text-gray-600">
+        <label
+          htmlFor="nationality"
+          className="text-gray-600 dark:text-gray-400"
+        >
           Nationality
         </label>
         <select
@@ -250,7 +259,7 @@ export default function EditProfileForm({
             </option>
           ))}
         </select>
-        <span className="text-sm text-red-700">
+        <span className="text-sm text-red-700 dark:text-red-400">
           {errors.nationality?.message}
         </span>
       </div>
@@ -259,7 +268,7 @@ export default function EditProfileForm({
 
       {/* Email */}
       <div>
-        <label htmlFor="email" className="text-gray-600">
+        <label htmlFor="email" className="text-gray-600 dark:text-gray-400">
           Email
         </label>
         <input
@@ -274,7 +283,7 @@ export default function EditProfileForm({
 
       {/* Linkedin */}
       <div>
-        <label htmlFor="linkedin" className="text-gray-600">
+        <label htmlFor="linkedin" className="text-gray-600 dark:text-gray-400">
           Linkedin
         </label>
         <input
@@ -289,10 +298,10 @@ export default function EditProfileForm({
             },
           })}
         />
-        <span className="text-sm text-red-700">
+        <span className="text-sm text-red-700 dark:text-red-400">
           {errors.contacts?.linkedin?.message}
         </span>
-        <span className="text-gray-600 text-sm block">
+        <span className="text-gray-600 dark:text-gray-400 text-sm block">
           Don&apos;t know how to find it?&nbsp;
           <a
             href="https://www.linkedin.com/help/linkedin/answer/a522735"
@@ -305,7 +314,7 @@ export default function EditProfileForm({
 
       {/* GitHub */}
       <div>
-        <label htmlFor="github" className="text-gray-600">
+        <label htmlFor="github" className="text-gray-600 dark:text-gray-400">
           GitHub
         </label>
         <input
@@ -320,14 +329,14 @@ export default function EditProfileForm({
             },
           })}
         />
-        <span className="text-sm text-red-700">
+        <span className="text-sm text-red-700 dark:text-red-400">
           {errors.contacts?.github?.message}
         </span>
       </div>
 
       {/* Academic Information */}
       <h3 className="text-lg font-semibold">Academic information</h3>
-      <div className="flex flex-col gap-y-4 divide-y-4">
+      <div className="flex flex-col gap-y-4 divide-y-4 dark:divide-gray-700">
         {academicInformationFields.map((_, idx) => (
           <div
             key={`academic-info-${idx}`}
@@ -337,13 +346,16 @@ export default function EditProfileForm({
             <div>
               <div className="flex justify-end">
                 <button
-                  className="text-red-700"
+                  className="text-red-700 dark:text-red-400"
                   onClick={() => removeAcademicInformation(idx)}
                 >
                   <X size={24} />
                 </button>
               </div>
-              <label htmlFor="school" className="text-gray-600">
+              <label
+                htmlFor="school"
+                className="text-gray-600 dark:text-gray-400"
+              >
                 School
               </label>
               <input
@@ -355,13 +367,16 @@ export default function EditProfileForm({
                   required: "School is required",
                 })}
               />
-              <span className="text-sm text-red-700">
+              <span className="text-sm text-red-700 dark:text-red-400">
                 {errors.academicInformation?.[idx]?.school?.message}
               </span>
             </div>
             {/* Field of study */}
             <div>
-              <label htmlFor="field" className="text-gray-600">
+              <label
+                htmlFor="field"
+                className="text-gray-600 dark:text-gray-400"
+              >
                 Field of study
               </label>
               <input
@@ -373,13 +388,16 @@ export default function EditProfileForm({
                   required: "Field of study is required",
                 })}
               />
-              <span className="text-sm text-red-700">
+              <span className="text-sm text-red-700 dark:text-red-400">
                 {errors.academicInformation?.[idx]?.field?.message}
               </span>
             </div>
             {/* Degree */}
             <div>
-              <label htmlFor="degree" className="text-gray-600">
+              <label
+                htmlFor="degree"
+                className="text-gray-600 dark:text-gray-400"
+              >
                 Degree
               </label>
               <select
@@ -398,14 +416,17 @@ export default function EditProfileForm({
                 <option value="Doctoral degree">Doctoral degree</option>
                 <option value="Other">Other</option>
               </select>
-              <span className="text-sm text-red-700">
+              <span className="text-sm text-red-700 dark:text-red-400">
                 {errors.academicInformation?.[idx]?.degree?.message}
               </span>
             </div>
             {/* Dates */}
             <div className="flex justify-between flex-wrap gap-2">
               <div className="flex-1">
-                <label htmlFor="start-date" className="text-gray-600">
+                <label
+                  htmlFor="start-date"
+                  className="text-gray-600 dark:text-gray-400"
+                >
                   Start date
                 </label>
                 <input
@@ -420,12 +441,15 @@ export default function EditProfileForm({
                     },
                   })}
                 />
-                <span className="text-sm text-red-700">
+                <span className="text-sm text-red-700 dark:text-red-400">
                   {errors.academicInformation?.[idx]?.start?.message}
                 </span>
               </div>
               <div className="flex-1">
-                <label htmlFor="end-date" className="text-gray-600">
+                <label
+                  htmlFor="end-date"
+                  className="text-gray-600 dark:text-gray-400"
+                >
                   End date
                 </label>
                 <input
@@ -443,7 +467,7 @@ export default function EditProfileForm({
                       getValues(`academicInformation.${idx}.start`) < v,
                   })}
                 />
-                <span className="text-sm text-red-700">
+                <span className="text-sm text-red-700 dark:text-red-400">
                   {errors.academicInformation?.[idx]?.end?.message}
                 </span>
               </div>
@@ -498,7 +522,9 @@ export default function EditProfileForm({
             <Plus strokeWidth={1} />
           </button>
         </div>
-        <span className="text-sm text-red-700">{errors.skill?.message}</span>
+        <span className="text-sm text-red-700 dark:text-red-400">
+          {errors.skill?.message}
+        </span>
         <div className="flex flex-wrap gap-2 py-2 text-sm">
           {skills.map((skill, idx) => (
             <button

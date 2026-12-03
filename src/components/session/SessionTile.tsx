@@ -38,7 +38,7 @@ export function SessionTile({
       link={`/sessions/${session.id}`}
       extraClassName={
         indicatePastSession && pastSession
-          ? "!bg-neutral-200 hover:!bg-neutral-300"
+          ? "!bg-neutral-200 hover:!bg-neutral-300 dark:!bg-neutral-950 dark:hover:!bg-neutral-800"
           : undefined
       }
     />

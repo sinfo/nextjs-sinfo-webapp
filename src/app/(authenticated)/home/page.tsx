@@ -93,7 +93,7 @@ export default async function Home() {
           title="Companies Visited Today"
           className="pb-2"
         >
-          <div className="text-xs text-gray-600">
+          <div className="text-xs text-gray-600 dark:text-gray-400">
             Visit {SPIN_WHEEL_MAXIMUM} companies for a chance to spin the wheel
             and win exciting prizes!&nbsp;
             <Link href={"/spin"} className="text-link">

@@ -219,7 +219,7 @@ export function PrizeDrawAnimation({
                 </svg>
               </div>
             </div>
-            <span className="text-2xl font-bold text-gray-800 animate-fade-in">
+            <span className="text-2xl font-bold text-gray-800 dark:text-gray-100 animate-fade-in">
               {winner.name}
             </span>
 
@@ -228,13 +228,13 @@ export function PrizeDrawAnimation({
               {showPrize && (
                 <div className="absolute flex flex-col items-center gap-2 animate-prize-fade-in">
                   <Image
-                    className="w-48 h-48 object-contain"
+                    className="w-48 h-48 object-contain dark:bg-white dark:rounded-md"
                     width={192}
                     height={192}
                     src={prize.img}
                     alt={prize.name}
                   />
-                  <span className="text-xl font-medium text-gray-700">
+                  <span className="text-xl font-medium text-gray-700 dark:text-gray-200">
                     {prize.name}
                   </span>
                 </div>

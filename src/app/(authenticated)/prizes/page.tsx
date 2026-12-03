@@ -76,7 +76,7 @@ export default async function Prizes() {
       <div className="flex flex-col">
         <div className="flex flex-col px-4">
           <h3 className="text-lg font-bold">Daily prizes</h3>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-gray-600 dark:text-gray-400">
             Visit SINFO and get the chance to win
           </span>
         </div>

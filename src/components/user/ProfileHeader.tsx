@@ -21,17 +21,19 @@ export default async function ProfileHeader({ user }: ProfileHeaderProps) {
           src={user.img}
           alt={`${user.name} profile picture`}
           size={150}
-          className="absolute left-4 -bottom-8 border-4 border-white shadow-md"
+          className="absolute left-4 -bottom-8 border-4 border-white shadow-md dark:border-gray-900"
         />
       </header>
       <div className="p-4">
-        <span className="text-gray-600 uppercase text-xs">
+        <span className="text-gray-600 dark:text-gray-400 uppercase text-xs">
           {convertToAppRole(user.role)}
           &nbsp;
           {company && `(${company.name})`}
         </span>
         <h5 className="text-lg font-bold">{user.name}</h5>
-        {user.title && <p className="text-gray-600">{user.title}</p>}
+        {user.title && (
+          <p className="text-gray-600 dark:text-gray-400">{user.title}</p>
+        )}
         {user.contacts && (
           <div className="flex items-center gap-x-2 py-2">
             {user.contacts.email && (

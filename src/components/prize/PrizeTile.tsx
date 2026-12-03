@@ -129,10 +129,10 @@ export function PrizeTile({
   }
 
   return (
-    <div className="flex flex-col justify-center items-center text-center py-6 px-2 gap-y-2 bg-white shadow-md rounded-md">
+    <div className="flex flex-col justify-center items-center text-center py-6 px-2 gap-y-2 bg-white shadow-md rounded-md dark:bg-gray-800">
       <span className="text-sm">{prize.name}</span>
       <Image
-        className="w-[200px] h-[200px] object-contain"
+        className="w-[200px] h-[200px] object-contain dark:bg-white dark:rounded-md"
         width={200}
         height={200}
         src={prize.img}
@@ -177,7 +177,7 @@ export function PrizeTile({
             <Trophy size={16} />
             Pick a winner
           </button>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-gray-500 dark:text-gray-400">
             Participants available to the prize: {participants.length}
           </span>
         </>
@@ -185,12 +185,12 @@ export function PrizeTile({
 
       {/* Full-screen overlay positioned below navbar */}
       {isOverlayOpen && (
-        <div className="fixed left-0 right-0 bottom-0 top-16 z-[9] bg-white/95 backdrop-blur-sm overflow-hidden">
+        <div className="fixed left-0 right-0 bottom-0 top-16 z-[9] bg-white/95 backdrop-blur-sm dark:bg-gray-900/95 overflow-hidden">
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6">
             {/* Close button (top-right) */}
             <button
               aria-label="Close"
-              className="absolute right-4 top-4 inline-flex items-center justify-center rounded-md border border-gray-200 bg-white/80 p-2 shadow-sm z-10"
+              className="absolute right-4 top-4 inline-flex items-center justify-center rounded-md border border-gray-200 bg-white/80 p-2 shadow-sm z-10 dark:border-gray-700 dark:bg-gray-800/80"
               onClick={() => {
                 setIsOverlayOpen(false);
                 setShowAnimation(false);
@@ -214,7 +214,7 @@ export function PrizeTile({
             ) : winner ? (
               /* Fallback to original winner display if animation not ready */
               <div className="flex flex-col items-center gap-4 text-center">
-                <div className="flex items-center gap-2 text-sinfo-primary">
+                <div className="flex items-center gap-2 text-sinfo-primary dark:text-indigo-300">
                   <Trophy size={24} />
                   <span className="text-base font-medium">{prize.name}</span>
                 </div>
@@ -257,10 +257,10 @@ export function PrizeTile({
               /* Loading state while fetching participants */
               <div className="flex flex-col items-center gap-3">
                 <Trophy
-                  className="animate-bounce text-sinfo-primary"
+                  className="animate-bounce text-sinfo-primary dark:text-indigo-300"
                   size={48}
                 />
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-gray-600 dark:text-gray-400">
                   Preparing the draw…
                 </span>
               </div>

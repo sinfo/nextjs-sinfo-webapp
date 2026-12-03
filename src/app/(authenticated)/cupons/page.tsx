@@ -53,7 +53,7 @@ export default async function Discounts() {
       {/* Header */}
       <div className="flex flex-col items-start gap-y-2 p-4 text-start">
         <h1 className="text-2xl font-bold">Promo codes</h1>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           Exclusive promo codes from our partner companies
         </p>
       </div>

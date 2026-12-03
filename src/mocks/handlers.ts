@@ -41,7 +41,7 @@ export const handlers = [
   }),
   // get user QR-Code
   http.get(`${BACKEND_URL}/users/qr-code`, () => {
-    return HttpResponse.json({ data: MOCK_USER_QR_CODE });
+    return HttpResponse.json({ token: MOCK_USER_QR_CODE });
   }),
   // get a specific user
   http.get(`${BACKEND_URL}/users/*`, () => {

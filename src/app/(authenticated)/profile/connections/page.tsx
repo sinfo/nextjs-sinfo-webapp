@@ -22,7 +22,7 @@ export default async function Connections() {
         {connections.length > 0 ? (
           connections.map((c) => <ConnectionTile key={c.to} connection={c} />)
         ) : (
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             1. Scan the QR code of another user. <br />
             2. Visit their profile page.
             <br />

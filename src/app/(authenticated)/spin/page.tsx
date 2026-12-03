@@ -45,7 +45,7 @@ export default async function Spin() {
     <div className="container mx-auto">
       <div className="flex flex-col gap-y-2 p-4">
         <h1 className="text-2xl font-bold">Spin the Wheel</h1>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           1. Visit a company and learn about them. <br />
           2. Ask the company to scan your QR code. <br />
           3. After visiting 10 companies, go to the SINFO desk to spin the wheel

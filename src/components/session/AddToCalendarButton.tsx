@@ -13,7 +13,7 @@ export default function AddToCalendarButton({ ...props }: AddToCalendarButton) {
     <div className="relative inline-block text-left w-full">
       <div>
         <button
-          className={`button button-primary text-sm w-full ${isOpen ? "!bg-transparent !text-sinfo-primary outline outline-sinfo-primary" : ""}`}
+          className={`button button-primary text-sm w-full ${isOpen ? "!bg-transparent !text-sinfo-primary outline outline-sinfo-primary dark:!text-indigo-300 dark:outline-indigo-300" : ""}`}
           onClick={() => setOpen((s) => !s)}
         >
           <Calendar size={16} />
@@ -23,7 +23,7 @@ export default function AddToCalendarButton({ ...props }: AddToCalendarButton) {
       </div>
 
       <div
-        className={`absolute right-0 z-10 mt-2 w-full origin-top-right rounded-md bg-gray-100 shadow-lg ${isOpen ? "" : "hidden"}`}
+        className={`absolute right-0 z-10 mt-2 w-full origin-top-right rounded-md bg-gray-100 shadow-lg dark:bg-gray-900 ${isOpen ? "" : "hidden"}`}
       >
         <div className="flex flex-col gap-y-2" role="none">
           <CalendarButton type="google" {...props} />

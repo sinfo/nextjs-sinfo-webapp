@@ -16,6 +16,9 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: true,
   viewportFit: "cover",
+  // Declaring native dark support stops browsers from force-darkening the page,
+  // which used to corrupt the QR codes and make them impossible to scan
+  colorScheme: "light dark",
 };
 
 export default async function RootLayout({

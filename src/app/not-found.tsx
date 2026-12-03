@@ -12,7 +12,9 @@ export default async function NotFound() {
   return (
     <div
       className={`relative overflow-hidden min-h-screen flex flex-col ${
-        session ? "bg-gray-100 text-black" : "bg-white"
+        session
+          ? "bg-gray-100 text-black dark:bg-gray-900 dark:text-gray-100"
+          : "bg-white dark:bg-gray-900 dark:text-gray-100"
       }`}
     >
       {/* Background accents */}
@@ -27,11 +29,11 @@ export default async function NotFound() {
       <main className="flex-1 flex items-center justify-center">
         <section className="w-full mx-auto max-w-5xl flex flex-col items-center justify-center gap-4 px-4 py-16 text-center">
           <h1 className="relative text-7xl font-extrabold leading-none tracking-tight sm:text-8xl">
-            <span className="text-sinfo-primary">404</span>
+            <span className="text-sinfo-primary dark:text-indigo-300">404</span>
             <span className="sr-only">Page not found</span>
           </h1>
 
-          <p className="max-w-xl text-balance text-base text-gray-500 sm:text-lg leading-relaxed">
+          <p className="max-w-xl text-balance text-base text-gray-500 dark:text-gray-400 sm:text-lg leading-relaxed">
             Oops, this page got a bit lost.
             <br /> While we are working on it, here&apos;s Hacky peeking to say
             hi.

@@ -18,7 +18,7 @@ export default function AchievementTile({
   return (
     <>
       <div
-        className={`min-w-20 size-20 rounded-full shadow-md cursor-pointer ${achieved ? "bg-white" : "bg-gray-200 grayscale opacity-25"}`}
+        className={`min-w-20 size-20 rounded-full shadow-md cursor-pointer ${achieved ? "bg-white" : "bg-gray-200 grayscale opacity-25 dark:bg-gray-600"}`}
         onClick={() => setIsOpen(true)}
       >
         <Image
@@ -45,8 +45,10 @@ export default function AchievementTile({
           {achievement.description && (
             <p className="text-xs">{achievement.description}</p>
           )}
-          <span className="text-gray-500">Points: {achievement.value}</span>
-          <span className="text-xs text-gray-500">
+          <span className="text-gray-500 dark:text-gray-400">
+            Points: {achievement.value}
+          </span>
+          <span className="text-xs text-gray-500 dark:text-gray-400">
             {achievement.users?.length ?? 0} users have this achievement
           </span>
         </div>

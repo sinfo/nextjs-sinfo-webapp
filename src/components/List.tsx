@@ -31,7 +31,9 @@ export default function List({
         <div className="flex flex-col">
           {title && <span className="text-lg font-bold">{title}</span>}
           {description && (
-            <span className="text-sm text-gray-600">{description}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">
+              {description}
+            </span>
           )}
         </div>
         {linkText && (

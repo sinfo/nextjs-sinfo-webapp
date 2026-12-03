@@ -66,12 +66,15 @@ export default async function Company({ params }: { params: CompanyParams }) {
           <h2 className="text-2xl font-bold">{company.name}</h2>
           {company.site && (
             <Link href={company.site} target="blank">
-              <ExternalLinkIcon size={16} className="text-blue-600" />
+              <ExternalLinkIcon
+                size={16}
+                className="text-blue-600 dark:text-blue-400"
+              />
             </Link>
           )}
         </div>
         <Image
-          className="w-40 h-40 object-contain"
+          className="w-40 h-40 object-contain dark:bg-white dark:rounded-md"
           width={150}
           height={150}
           src={company.img}
