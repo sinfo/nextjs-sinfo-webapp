@@ -1,7 +1,12 @@
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import { UserService } from "@/services/UserService";
 import { getServerSession } from "next-auth";
-import { convertToAppRole } from "@/utils/utils";
+import { EventService } from "@/services/EventService";
+import {
+  convertToAppRole,
+  getCurrentCompanyId,
+  isCompany,
+} from "@/utils/utils";
 import NavbarItem, { NavbarItemKey } from "./NavbarItem";
 import QRCodeButton from "./QRCodeButton";
 
@@ -21,11 +26,15 @@ export default async function BottomNavbar() {
   const user: User | null = await UserService.getMe(session!.cannonToken);
   if (!user) return <></>;
 
+  const companyId = isCompany(user.role)
+    ? getCurrentCompanyId(user, (await EventService.getLatest())?.id)
+    : undefined;
+
   return (
     <div className="sticky z-10 bottom-0 left-0 right-0 bg-sinfo-primary pb-safe">
       <div className="relative container mx-auto flex h-navbar flex-row">
         {navbarItemKeysByRole[convertToAppRole(user.role)].map((k) => (
-          <NavbarItem key={k} name={k} user={user} />
+          <NavbarItem key={k} name={k} companyId={companyId} />
         ))}
         <QRCodeButton />
       </div>

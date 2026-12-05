@@ -16,9 +16,15 @@ import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 interface QRScannerProps {
   user: User;
   cannonToken: string;
+  /** Company the user represents in the current edition, if any. */
+  companyId?: string;
 }
 
-export default function QRScanner({ user, cannonToken }: QRScannerProps) {
+export default function QRScanner({
+  user,
+  cannonToken,
+  companyId,
+}: QRScannerProps) {
   const [bottomCard, setBottomCard] = useState<ReactNode | undefined>();
   const [statusCard, setStatusCard] = useState<ReactNode | undefined>();
   const cardsTimeout = useRef<NodeJS.Timeout>();
@@ -32,13 +38,18 @@ export default function QRScanner({ user, cannonToken }: QRScannerProps) {
 
       if (scannedUser) {
         setBottomCard(<UserTile user={scannedUser} />);
-        if (isCompany(user.role) && user.company?.length) {
-          const signedUser = await CompanyService.sign(
-            cannonToken,
-            user.company[0].company,
-            scannedUser.id,
-          );
-          if (signedUser) {
+        if (isCompany(user.role)) {
+          const signedUser =
+            companyId &&
+            (await CompanyService.sign(cannonToken, companyId, scannedUser.id));
+          if (!companyId) {
+            setStatusCard(
+              <MessageCard
+                type="warning"
+                content="Your account isn't linked to a company for this edition. Contact the SINFO team."
+              />,
+            );
+          } else if (signedUser) {
             setStatusCard(
               <MessageCard type="info" content="User got its achievement." />,
             );
@@ -80,7 +91,7 @@ export default function QRScanner({ user, cannonToken }: QRScannerProps) {
         setStatusCard(null);
       }, 10 * 1000); // 10 seconds
     },
-    [cannonToken, user.role, user.company],
+    [cannonToken, user.role, companyId],
   );
 
   useEffect(() => {

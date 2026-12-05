@@ -29,6 +29,19 @@ export function isCompany(role: string): boolean {
   return appRole === "Company";
 }
 
+/**
+ * Returns the id of the company the user represents in the given edition.
+ * Cannon keeps one `company` entry per edition (newest last), so never rely on
+ * the array order: always match by edition.
+ */
+export function getCurrentCompanyId(
+  user: User,
+  edition?: string,
+): string | undefined {
+  if (!edition) return undefined;
+  return user.company?.find((c) => c?.edition === edition)?.company;
+}
+
 export function formatAchievementKind(kind: AchievementKind): string {
   switch (kind) {
     case "cv":

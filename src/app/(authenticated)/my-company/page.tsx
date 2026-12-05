@@ -1,8 +1,9 @@
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import BlankPageWithMessage from "@/components/BlankPageMessage";
 import UserSignOut from "@/components/UserSignOut";
+import { EventService } from "@/services/EventService";
 import { UserService } from "@/services/UserService";
-import { isCompany } from "@/utils/utils";
+import { getCurrentCompanyId, isCompany } from "@/utils/utils";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
@@ -17,11 +18,13 @@ export default async function MyCompany() {
     );
   }
 
-  if (!user.company || user.company.length <= 0) {
+  const event = await EventService.getLatest();
+  const companyId = getCurrentCompanyId(user, event?.id);
+  if (!companyId) {
     return (
-      <BlankPageWithMessage message="You are not associated to any company." />
+      <BlankPageWithMessage message="You are not associated to any company in this edition." />
     );
   }
 
-  redirect(`companies/${user.company[0].company}`);
+  redirect(`companies/${companyId}`);
 }

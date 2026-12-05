@@ -13,6 +13,7 @@ import { getServerSession } from "next-auth";
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import { UserService } from "@/services/UserService";
 import {
+  getCurrentCompanyId,
   getUserActiveSignatureData,
   isAttendee,
   isCompany,
@@ -72,12 +73,14 @@ export default async function Home() {
   const showSpinWheelSection =
     standDates.has(today) && isAttendee(user.role) && !spinWheelData?.redeemed;
 
+  const currentCompanyId = isCompany(user.role)
+    ? getCurrentCompanyId(user, event?.id)
+    : undefined;
   const downloadCVsLinks =
-    isCompany(user.role) &&
-    !!user.company?.length &&
+    !!currentCompanyId &&
     (await CompanyService.getDownloadLinks(
       session.cannonToken,
-      user.company[0].company,
+      currentCompanyId,
     ));
 
   return (
