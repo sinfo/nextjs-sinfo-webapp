@@ -1,49 +1,48 @@
 "use client";
+
 import GridList from "@/components/GridList";
+import { NoResults, SearchBar, useSearchFilters } from "@/components/search";
 import { SpeakerTile } from "@/components/speaker";
-import { useState } from "react";
+import { matchesSearch, speakerSearchable } from "@/utils/search";
+import { useMemo } from "react";
 
 interface SpeakersListProps {
   speakers: Speaker[];
 }
 
 export default function SpeakersList({ speakers }: SpeakersListProps) {
-  const [filteredSpeakers, setFilteredSpeakers] = useState<Speaker[]>(speakers);
-  let debounce: NodeJS.Timeout;
+  const search = useSearchFilters();
 
-  function handleSearch(text: string) {
-    debounce && clearTimeout(debounce);
-    debounce = setTimeout(() => {
-      if (text === "") {
-        setFilteredSpeakers(speakers);
-      } else {
-        setFilteredSpeakers(
-          speakers.filter(
-            (speaker) =>
-              speaker.name.toLowerCase().includes(text.toLowerCase()) ||
-              speaker.company?.name?.toLowerCase().includes(text.toLowerCase()),
-          ),
-        );
-      }
-    }, 300);
-  }
+  const searchableSpeakers = useMemo(
+    () => speakers.map((s) => ({ speaker: s, ...speakerSearchable(s) })),
+    [speakers],
+  );
+
+  const filteredSpeakers = useMemo(
+    () =>
+      searchableSpeakers
+        .filter((s) => matchesSearch(s, search.filters))
+        .map((s) => s.speaker),
+    [searchableSpeakers, search.filters],
+  );
 
   return (
     <>
-      <div className="sticky top-16 pt-4 px-4 z-20">
-        <input
-          type="text"
-          placeholder="Search speakers"
-          className="w-full p-2 border rounded-md shadow-md"
-          onChange={(e) => {
-            handleSearch(e.target.value);
-          }}
-        />
-      </div>
+      <SearchBar
+        search={search}
+        placeholder="Search speakers"
+        resultCount={filteredSpeakers.length}
+      />
       <GridList title="Speakers">
-        {filteredSpeakers.length === 0 && <div>No speakers found</div>}
-        {filteredSpeakers.map((c) => (
-          <SpeakerTile key={c.id} speaker={c} />
+        {filteredSpeakers.length === 0 && (
+          <NoResults
+            search={search}
+            items={searchableSpeakers}
+            emptyMessage="No speakers found"
+          />
+        )}
+        {filteredSpeakers.map((s) => (
+          <SpeakerTile key={s.id} speaker={s} />
         ))}
       </GridList>
     </>

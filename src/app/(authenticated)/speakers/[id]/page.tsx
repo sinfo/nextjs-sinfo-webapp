@@ -2,6 +2,7 @@ import BlankPageWithMessage from "@/components/BlankPageMessage";
 import List from "@/components/List";
 import { ShowMore } from "@/components/ShowMore";
 import { SessionTile } from "@/components/session";
+import TagList from "@/components/TagList";
 import { SpeakerService } from "@/services/SpeakerService";
 import Image from "next/image";
 
@@ -57,6 +58,8 @@ export default async function Speaker({ params }: { params: SpeakerParams }) {
       ) : (
         <></>
       )}
+      {/* Tags */}
+      <TagList tags={speaker.tags} searchPath="/speakers" />
     </div>
   );
 }

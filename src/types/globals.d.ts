@@ -112,6 +112,7 @@ type Company = {
   members?: User[];
   stands?: Stand[];
   standDetails?: StandDetails;
+  tags?: string[]; // search keywords/topics (see constants/searchFilters)
 };
 
 type Stand = {
@@ -137,6 +138,7 @@ type Speaker = {
   };
   sessions?: SINFOSession[];
   updated?: string;
+  tags?: string[]; // search keywords/topics (see constants/searchFilters)
 };
 
 type SINFOSession = {
@@ -161,6 +163,7 @@ type SINFOSession = {
   }[];
   users?: string[];
   unregisteredUsers?: number;
+  tags?: string[]; // search keywords/topics (see constants/searchFilters)
 };
 
 type SINFOSessionStatus = {

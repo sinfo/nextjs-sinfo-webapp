@@ -76,3 +76,13 @@
   opacity: 0;
   animation: shine 15s infinite linear;
 }
+
+/* Hide scrollbar but keep scrolling (e.g. horizontal filter pills on mobile) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

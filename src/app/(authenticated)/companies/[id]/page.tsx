@@ -16,6 +16,7 @@ import Link from "next/link";
 import BlankPageWithMessage from "@/components/BlankPageMessage";
 import ConnectionTile from "@/components/user/ConnectionTile";
 import DownloadCVs from "@/components/company/DownloadCVs";
+import TagList from "@/components/TagList";
 
 interface CompanyParams {
   id: string;
@@ -153,6 +154,8 @@ export default async function Company({ params }: { params: CompanyParams }) {
           ))}
         </List>
       )}
+      {/* Tags */}
+      <TagList tags={company.tags} searchPath="/companies" />
     </div>
   );
 }

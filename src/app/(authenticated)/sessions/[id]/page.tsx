@@ -14,6 +14,8 @@ import { CalendarClock, MapPin, Scan, Users } from "lucide-react";
 import { getServerSession } from "next-auth";
 import Image from "next/image";
 import Link from "next/link";
+import TagList from "@/components/TagList";
+import { sessionTags } from "@/utils/search";
 
 interface SessionParams {
   id: string;
@@ -144,6 +146,8 @@ export default async function Session({ params }: { params: SessionParams }) {
           />
         </List>
       )}
+      {/* Tags (own + inherited from company and speakers) */}
+      <TagList tags={sessionTags(sinfoSession)} searchPath="/schedule" />
     </div>
   );
 }
