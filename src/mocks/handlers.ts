@@ -73,6 +73,14 @@ export const handlers = [
   http.get(`${BACKEND_URL}/company`, ({ request }) =>
     passthrough<Company[]>(request, (companies) => companies.map(tagCompany)),
   ),
+  // sponsors: what CompanyService.getCompanies() lists on /companies and /home
+  http.get(`${BACKEND_URL}/sponsor`, ({ request }) =>
+    passthrough<Company[]>(request, (companies) => companies.map(tagCompany)),
+  ),
+  // partners: CompanyService.getPartners() (/cupons)
+  http.get(`${BACKEND_URL}/partner`, ({ request }) =>
+    passthrough<Company[]>(request, (companies) => companies.map(tagCompany)),
+  ),
   // get a specific speaker (real data + dev tags)
   http.get(`${BACKEND_URL}/speaker/*`, ({ request }) =>
     passthrough<Speaker>(request, tagSpeaker),

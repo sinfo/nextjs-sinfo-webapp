@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { normalize, SearchFilters } from "@/utils/search";
 
@@ -18,18 +18,20 @@ function parseList(value: string | null): string[] {
  * reloads and can be shared as a link. Other query params (e.g. ?day= and
  * ?kind= in /schedule) are preserved.
  *
- * The URL is updated with router.replace, so filter changes do NOT create
- * browser history entries: the back button leaves the page instead of
- * undoing the last filter (avoids one history entry per keystroke).
+ * The URL is updated with the native window.history.replaceState, NOT
+ * router.replace: Next 14.2 syncs useSearchParams from it without a server
+ * round trip. router.replace re-rendered the page on the server, refetching
+ * the whole list from Cannon on every filter change (~300–450 ms each).
+ * Filter changes do NOT create browser history entries: the back button
+ * leaves the page instead of undoing the last filter.
  */
 export function useSearchFilters() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const router = useRouter();
 
-  // router.replace is async: until it lands, searchParams still holds the old
-  // URL. Keep the last requested params so fast consecutive clicks build on
-  // each other instead of on the stale URL (no extra latency, just memory).
+  // useSearchParams updates asynchronously after a URL change. Keep the last
+  // requested params so fast consecutive clicks build on each other instead
+  // of on a stale value (no extra latency, just memory).
   const pendingParams = useRef<URLSearchParams | null>(null);
   useEffect(() => {
     if (pendingParams.current?.toString() === searchParams.toString()) {
@@ -82,11 +84,13 @@ export function useSearchFilters() {
       });
       pendingParams.current = params;
       const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, {
-        scroll: false,
-      });
+      window.history.replaceState(
+        null,
+        "",
+        query ? `${pathname}?${query}` : pathname,
+      );
     },
-    [currentParams, pathname, router],
+    [currentParams, pathname],
   );
 
   /** Latest list value, including changes whose navigation hasn't landed */
