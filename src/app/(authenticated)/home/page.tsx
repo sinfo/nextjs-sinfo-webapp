@@ -13,6 +13,7 @@ import { getServerSession } from "next-auth";
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import { UserService } from "@/services/UserService";
 import {
+  getCurrentCompanyId,
   getUserActiveSignatureData,
   isAttendee,
   isCompany,
@@ -28,7 +29,7 @@ const N_SPEAKER_TILES = 10;
 
 export default async function Home() {
   const session = (await getServerSession(authOptions))!;
-  const user = await UserService.getMe(session.cannonToken);
+  const user = await UserService.getMe(session?.cannonToken);
   if (!user) return <UserSignOut />;
 
   const event = await EventService.getLatest();
@@ -72,12 +73,14 @@ export default async function Home() {
   const showSpinWheelSection =
     standDates.has(today) && isAttendee(user.role) && !spinWheelData?.redeemed;
 
+  const currentCompanyId = isCompany(user.role)
+    ? getCurrentCompanyId(user, event?.id)
+    : undefined;
   const downloadCVsLinks =
-    isCompany(user.role) &&
-    !!user.company?.length &&
+    !!currentCompanyId &&
     (await CompanyService.getDownloadLinks(
       session.cannonToken,
-      user.company[0].company,
+      currentCompanyId,
     ));
 
   return (
@@ -104,7 +107,7 @@ export default async function Home() {
       )}
 
       {/* Download CVs section */}
-      {/* {downloadCVsLinks && <DownloadCVs links={downloadCVsLinks} />} */}
+      {downloadCVsLinks && <DownloadCVs links={downloadCVsLinks} />}
 
       {/* Upcoming Sessions */}
       <List

@@ -1,17 +1,24 @@
 import Avatar from "@/components/Avatar";
 import { SocialNetwork } from "@/components/SocialNetwork";
-import { convertToAppRole, isCompany } from "@/utils/utils";
+import {
+  convertToAppRole,
+  getCurrentCompanyId,
+  isCompany,
+} from "@/utils/utils";
 import { CompanyService } from "@/services/CompanyService";
+import { EventService } from "@/services/EventService";
 
 interface ProfileHeaderProps {
   user: User;
 }
 
 export default async function ProfileHeader({ user }: ProfileHeaderProps) {
-  const company =
-    isCompany(user.role) && user.company?.length
-      ? await CompanyService.getCompany(user.company[0].company)
-      : undefined;
+  const companyId = isCompany(user.role)
+    ? getCurrentCompanyId(user, (await EventService.getLatest())?.id)
+    : undefined;
+  const company = companyId
+    ? await CompanyService.getCompany(companyId)
+    : undefined;
 
   return (
     <>

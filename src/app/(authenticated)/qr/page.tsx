@@ -7,7 +7,12 @@ import UserSignOut from "@/components/UserSignOut";
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import { UserService } from "@/services/UserService";
 import { CompanyService } from "@/services/CompanyService";
-import { convertToAppRole, isCompany } from "@/utils/utils";
+import { EventService } from "@/services/EventService";
+import {
+  convertToAppRole,
+  getCurrentCompanyId,
+  isCompany,
+} from "@/utils/utils";
 import Link from "next/link";
 import { ScanQrCode } from "lucide-react";
 import BlankPageWithMessage from "@/components/BlankPageMessage";
@@ -27,10 +32,14 @@ export default async function QR() {
 
   let company: Company | null = null;
   if (isCompany(user.role)) {
-    // assumes that cannon api only provides the company associated with the current edition
-    if (user.company && user.company.length > 0) {
-      company = await CompanyService.getCompany(user.company[0].company);
-    } else {
+    // user.company holds one entry per edition: only the current one counts
+    const event = await EventService.getLatest();
+    const companyId = getCurrentCompanyId(user, event?.id);
+    if (companyId) {
+      company = await CompanyService.getCompany(companyId);
+    } else if (event) {
+      // company account from a previous edition: back to attendee.
+      // Only when the edition is known, so a failed event fetch never demotes.
       await demoteMe(session!.cannonToken);
     }
   }

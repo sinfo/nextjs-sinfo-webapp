@@ -8,7 +8,8 @@ export type NavbarItemKey = keyof typeof navbarItems;
 
 interface NavbarItemProps {
   name: NavbarItemKey;
-  user: User;
+  /** Company the user represents in the current edition, if any. */
+  companyId?: string;
 }
 
 const navbarItems = {
@@ -16,49 +17,47 @@ const navbarItems = {
     title: "Home",
     icon: Home,
     route: "/home",
-    isSelected: (currPath: string, _: User) => currPath === "/home",
+    isSelected: (currPath: string, _?: string) => currPath === "/home",
   },
   schedule: {
     title: "Schedule",
     icon: Calendar,
     route: "/schedule?day=today",
-    isSelected: (currPath: string, _: User) => currPath === "/schedule",
+    isSelected: (currPath: string, _?: string) => currPath === "/schedule",
   },
   profile: {
     title: "Profile",
     icon: User,
     route: "/profile",
-    isSelected: (currPath: string, _: User) => currPath === "/profile",
+    isSelected: (currPath: string, _?: string) => currPath === "/profile",
   },
   connections: {
     title: "Connections",
     icon: Users,
     route: "/profile/connections",
-    isSelected: (currPath: string, _: User) =>
+    isSelected: (currPath: string, _?: string) =>
       currPath === "/profile/connections",
   },
   companies: {
     title: "Companies",
     icon: Building,
     route: "/companies",
-    isSelected: (currPath: string, _: User) => currPath === "/companies",
+    isSelected: (currPath: string, _?: string) => currPath === "/companies",
   },
   myCompany: {
     title: "My Company",
     icon: Building,
     route: "/my-company",
-    isSelected: (currPath: string, user: User) => {
-      if (!user.company || user.company.length <= 0) return false;
-      return currPath === `/companies/${user.company[0].company}`;
-    },
+    isSelected: (currPath: string, companyId?: string) =>
+      !!companyId && currPath === `/companies/${companyId}`,
   },
 };
 
-export default function NavbarItem({ name, user }: NavbarItemProps) {
+export default function NavbarItem({ name, companyId }: NavbarItemProps) {
   const { title, icon: Icon, route, isSelected } = navbarItems[name];
 
   const currPath = usePathname();
-  const selected = isSelected(currPath, user);
+  const selected = isSelected(currPath, companyId);
 
   return (
     <Link

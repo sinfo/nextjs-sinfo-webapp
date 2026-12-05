@@ -4,7 +4,8 @@ import List from "@/components/List";
 import { CompanyService } from "@/services/CompanyService";
 import { UserService } from "@/services/UserService";
 import { isHereToday } from "@/utils/company";
-import { isCompany, isMember } from "@/utils/utils";
+import { EventService } from "@/services/EventService";
+import { getCurrentCompanyId, isCompany, isMember } from "@/utils/utils";
 import { getServerSession } from "next-auth";
 import Image from "next/image";
 import StandDetails from "./StandDetails";
@@ -51,11 +52,12 @@ export default async function Company({ params }: { params: CompanyParams }) {
     companyID,
   );
 
+  const event = await EventService.getLatest();
+
   const downloadCVsLinks =
     user &&
     ((isCompany(user.role) &&
-      !!user.company?.length &&
-      user.company[0].company === companyID) ||
+      getCurrentCompanyId(user, event?.id) === companyID) ||
       isMember(user.role)) &&
     (await CompanyService.getDownloadLinks(session.cannonToken, companyID));
 
@@ -85,7 +87,7 @@ export default async function Company({ params }: { params: CompanyParams }) {
       </div>
 
       {/* Download CVs */}
-      {/* {downloadCVsLinks && <DownloadCVs links={downloadCVsLinks} />} */}
+      {downloadCVsLinks && <DownloadCVs links={downloadCVsLinks} />}
 
       {/* Members section */}
       {user && isMember(user.role) && (
