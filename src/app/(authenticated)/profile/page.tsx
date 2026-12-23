@@ -5,6 +5,7 @@ import ListCard from "@/components/ListCard";
 import AchievementTile from "@/components/user/AchievementTile";
 import ConnectionTile from "@/components/user/ConnectionTile";
 import CurriculumVitae from "@/components/user/CurriculumVitae";
+import PointsSection from "@/components/user/PointsSection";
 import ProfileHeader from "@/components/user/ProfileHeader";
 import ProfileInformations from "@/components/user/ProfileInformations";
 import UserSignOut from "@/components/UserSignOut";
@@ -27,6 +28,8 @@ export default async function Profile() {
   const userAchievements = achievements?.filter((a) =>
     a.users?.includes(user.id),
   );
+  const totalPoints =
+    userAchievements?.reduce((acc, a) => acc + a.value, 0) || 0;
 
   const { connections, suggestions } = (await UserService.getConnections(
     session.cannonToken,
@@ -55,13 +58,15 @@ export default async function Profile() {
         </List>
       )}
 
+      {/* Points */}
+      <PointsSection points={totalPoints} />
+
       {/* User informations */}
       <ProfileInformations user={user} />
 
       {/* Achievements */}
       <GridList
         title="Achievements"
-        description={`Total points: ${userAchievements?.reduce((acc, a) => acc + a.value, 0) || 0}`}
         link="/profile/achievements"
         linkText="See all"
       >
