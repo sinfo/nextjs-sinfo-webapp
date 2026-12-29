@@ -8,7 +8,6 @@ import {
   MOCK_SPEAKERS,
   MOCK_SESSION,
   MOCK_SPEAKER,
-  MOCK_USER_QR_CODE,
   MOCK_SESSION_STATUS,
   MOCK_ACHIEVEMENTS,
   MOCK_OTHER_USER,
@@ -38,10 +37,6 @@ export const handlers = [
   // get logged in user connections
   http.get(`${BACKEND_URL}/users/me/connections`, () => {
     return HttpResponse.json([]);
-  }),
-  // get user QR-Code
-  http.get(`${BACKEND_URL}/users/qr-code`, () => {
-    return HttpResponse.json({ data: MOCK_USER_QR_CODE });
   }),
   // get a specific user
   http.get(`${BACKEND_URL}/users/*`, () => {
