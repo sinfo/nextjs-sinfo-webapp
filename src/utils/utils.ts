@@ -109,6 +109,20 @@ export function formatDiscountExpireDate(discount: DiscountCode): string {
   });
 }
 
+export function getQRCodeFromUser({ id, name, role }: User): string {
+  // No img: its URL has no length limit and made the QR code too dense to scan
+  const json = JSON.stringify({
+    kind: "user",
+    user: { id, name: trimText(name ?? "", 40), role },
+  });
+  // btoa throws on characters outside Latin-1, so escape all non-ASCII ones
+  const ascii = json.replace(
+    /[^\x00-\x7f]/g,
+    (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+  );
+  return `sinfo://${btoa(ascii)}`;
+}
+
 // TODO: Implement this correctly
 export function isValidQRCode(
   data: string,
@@ -128,7 +142,9 @@ export function isValidQRCode(
 // TODO: Implement this correctly
 export function getUserFromQRCode(data: string): User | null {
   if (!isValidQRCode(data, "user")) return null;
-  return JSON.parse(atob(data.split("sinfo://")[1])).user as User;
+  const user = JSON.parse(atob(data.split("sinfo://")[1])).user;
+  if (!user?.id || typeof user.name !== "string") return null;
+  return user as User;
 }
 
 // TODO: Implement this correctly

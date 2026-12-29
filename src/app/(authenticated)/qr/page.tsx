@@ -7,10 +7,9 @@ import UserSignOut from "@/components/UserSignOut";
 import authOptions from "@/app/api/auth/[...nextauth]/authOptions";
 import { UserService } from "@/services/UserService";
 import { CompanyService } from "@/services/CompanyService";
-import { convertToAppRole, isCompany } from "@/utils/utils";
+import { convertToAppRole, getQRCodeFromUser, isCompany } from "@/utils/utils";
 import Link from "next/link";
 import { ScanQrCode } from "lucide-react";
-import BlankPageWithMessage from "@/components/BlankPageMessage";
 import History from "./History";
 
 export default async function QR() {
@@ -18,12 +17,6 @@ export default async function QR() {
 
   const user: User | null = await UserService.getMe(session?.cannonToken ?? "");
   if (!user) return <UserSignOut />;
-
-  const userQRCode: string | null = await UserService.getQRCode(
-    session!.cannonToken,
-  );
-  if (!userQRCode)
-    return <BlankPageWithMessage message="Unable to get QR code." />;
 
   let company: Company | null = null;
   if (isCompany(user.role)) {
@@ -57,7 +50,7 @@ export default async function QR() {
           <QRCode
             className="w-72 h-72 p-4 border-[14px] bg-white rounded-lg"
             style={{ borderColor }}
-            value={userQRCode}
+            value={getQRCodeFromUser(user)}
           />
         </div>
         <div>

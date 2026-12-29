@@ -60,25 +60,6 @@ export const UserService = (() => {
     return null;
   };
 
-  const getQRCode = async (cannonToken: string): Promise<string | null> => {
-    try {
-      const resp = await fetch(usersEndpoint + "/qr-code", {
-        headers: {
-          Authorization: `Bearer ${cannonToken}`,
-        },
-        next: {
-          revalidate: 0, // 1 day
-          tags: ["modified-me"],
-        },
-      });
-
-      if (resp.ok) return (await resp.json()).token;
-    } catch (error) {
-      console.error(error);
-    }
-    return null;
-  };
-
   const demoteMe = async (cannonToken: string): Promise<boolean> => {
     let success = false;
 
@@ -375,7 +356,6 @@ export const UserService = (() => {
     getUser,
     getActiveUsersByDay,
     getMe,
-    getQRCode,
     demoteMe,
     updateMe,
     getCVInfo,
